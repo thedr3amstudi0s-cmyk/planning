@@ -1,0 +1,31 @@
+// firestore.rules
+//
+// Copy this into Firebase Console → Firestore Database → Rules
+// (or deploy via the Firebase CLI: firebase deploy --only firestore:rules)
+//
+// What this allows:
+//  - Any signed-in user can read every user's name (needed so the roster
+//    shows names) and every day's availability (needed for the calendar
+//    glow + roster to work for the whole group).
+//  - A user can only ever write their OWN user profile and their OWN
+//    availability response — never someone else's.
+//  - Nobody who isn't signed in can read or write anything.
+
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // users/{uid} — public profile (just a display name)
+    match /users/{userId} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // availability/{dateKey}/responses/{uid}
+    match /availability/{dateKey}/responses/{userId} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null && request.auth.uid == userId;
+    }
+  }
+}

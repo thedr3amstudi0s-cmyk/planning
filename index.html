@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>When's Everyone Free?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============ AUTH SCREEN ============ -->
+  <div id="auth-screen" class="screen">
+    <div class="auth-card">
+      <div class="brand">
+        <span class="brand-dot dot-green"></span><span class="brand-dot dot-yellow"></span><span class="brand-dot dot-red"></span>
+        <h1>When's Everyone Free?</h1>
+      </div>
+      <p class="auth-sub">Mark your days. See the glow. Stop the group chat spiral.</p>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-tab="login">Log in</button>
+        <button class="auth-tab" data-tab="signup">Sign up</button>
+      </div>
+
+      <form id="login-form" class="auth-form active">
+        <label>Email
+          <input type="email" id="login-email" required autocomplete="email" />
+        </label>
+        <label>Password
+          <input type="password" id="login-password" required autocomplete="current-password" />
+        </label>
+        <p class="auth-error" id="login-error"></p>
+        <button type="submit" class="btn-primary">Log in</button>
+      </form>
+
+      <form id="signup-form" class="auth-form">
+        <label>Your name
+          <input type="text" id="signup-name" required autocomplete="name" placeholder="What should we call you?" />
+        </label>
+        <label>Email
+          <input type="email" id="signup-email" required autocomplete="email" />
+        </label>
+        <label>Password
+          <input type="password" id="signup-password" required autocomplete="new-password" minlength="6" placeholder="At least 6 characters" />
+        </label>
+        <p class="auth-error" id="signup-error"></p>
+        <button type="submit" class="btn-primary">Create account</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============ APP SCREEN ============ -->
+  <div id="app-screen" class="screen hidden">
+    <header class="topbar">
+      <div class="topbar-left">
+        <span class="brand-dot dot-green small"></span><span class="brand-dot dot-yellow small"></span><span class="brand-dot dot-red small"></span>
+        <span class="topbar-title">When's Everyone Free?</span>
+      </div>
+      <div class="topbar-right">
+        <span id="user-name-display" class="user-chip"></span>
+        <button id="logout-btn" class="btn-ghost">Log out</button>
+      </div>
+    </header>
+
+    <div class="zoom-trail" id="zoom-trail">
+      <button class="crumb active" data-level="year">Year</button>
+      <span class="crumb-sep">›</span>
+      <button class="crumb" data-level="month" disabled>Month</button>
+      <span class="crumb-sep">›</span>
+      <button class="crumb" data-level="day" disabled>Day</button>
+    </div>
+
+    <!-- YEAR VIEW -->
+    <section id="year-view" class="view active">
+      <div class="view-nav">
+        <button id="year-prev" class="nav-btn" aria-label="Previous year">‹</button>
+        <h2 id="year-label">2026</h2>
+        <button id="year-next" class="nav-btn" aria-label="Next year">›</button>
+      </div>
+      <div id="year-grid" class="year-grid"></div>
+    </section>
+
+    <!-- MONTH VIEW -->
+    <section id="month-view" class="view">
+      <div class="view-nav">
+        <button id="month-prev" class="nav-btn" aria-label="Previous month">‹</button>
+        <h2 id="month-label">June 2026</h2>
+        <button id="month-next" class="nav-btn" aria-label="Next month">›</button>
+      </div>
+      <div class="weekday-row">
+        <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+      </div>
+      <div id="month-grid" class="month-grid"></div>
+      <div class="legend">
+        <span class="legend-item"><i class="legend-dot legend-green"></i>Everyone free</span>
+        <span class="legend-item"><i class="legend-dot legend-yellow"></i>Maybe / mixed</span>
+        <span class="legend-item"><i class="legend-dot legend-red"></i>Someone's out</span>
+        <span class="legend-item"><i class="legend-dot legend-gray"></i>No responses yet</span>
+      </div>
+    </section>
+
+    <!-- DAY VIEW -->
+    <section id="day-view" class="view">
+      <div class="view-nav">
+        <button id="day-back" class="nav-btn nav-back" aria-label="Back to month">‹ Month</button>
+        <h2 id="day-label">Monday, June 16</h2>
+        <span id="day-glow-badge" class="glow-badge">No responses yet</span>
+      </div>
+
+      <div class="day-content">
+        <div class="my-status-card">
+          <h3>Your status for this day</h3>
+          <div class="status-buttons">
+            <button class="status-btn status-free" data-status="free">
+              <span class="status-dot"></span>Free
+            </button>
+            <button class="status-btn status-maybe" data-status="maybe">
+              <span class="status-dot"></span>Maybe
+            </button>
+            <button class="status-btn status-no" data-status="no">
+              <span class="status-dot"></span>Not free
+            </button>
+          </div>
+
+          <div id="time-field-wrap" class="time-field hidden">
+            <label for="available-time">When are you available?</label>
+            <input type="text" id="available-time" placeholder="e.g. after 6pm, 2–5pm, all day" />
+          </div>
+
+          <button id="save-status-btn" class="btn-primary" disabled>Save my status</button>
+          <p class="save-confirm" id="save-confirm"></p>
+        </div>
+
+        <div class="roster-card">
+          <h3>Everyone's status</h3>
+          <div id="roster-list" class="roster-list">
+            <p class="roster-empty">Loading…</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script type="module" src="firebase-config.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
